@@ -1,0 +1,4 @@
+As imagens ficam na pasta pokemon.
+O nome de cada imagem começa com o número da Pokédex do site: 20051-ho-oh.jpg.
+Depois de incluir ou trocar imagens, rode: python atualizar-imagens.py
+Pokémon sem imagem mostram o emblema.
