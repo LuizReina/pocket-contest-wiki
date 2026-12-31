@@ -895,6 +895,7 @@ window.PCW=window.PCW||{};window.PCW.imagens={
 "23975": "img/pokemon/23975-overlord-ceruledge.jpg",
 "23976": "img/pokemon/23976-ressonancia-armarouge.jpg",
 "23977": "img/pokemon/23977-ressonancia-ceruledge.jpg",
+"24081": "img/pokemon/24081-duraludon.jpg",
 "26611": "img/pokemon/26611-agumon.jpg",
 "26612": "img/pokemon/26612-greymon.jpg",
 "26613": "img/pokemon/26613-metal-greymon.jpg",
