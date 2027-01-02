@@ -151,7 +151,8 @@ const HG={'sunny-day':'#b8650f,#8a2f2a','normal-rain':'#2b6f94,#1b3f66','heavy-r
 const wb=k=>`linear-gradient(#ffffff59,#ffffff26),linear-gradient(135deg,${HG[k]})`,wi=k=>`<span class="sw" style="background:${wb(k)}"><img src="img/clima/${k}.webp" alt="" width="192" height="192"></span>`;
 const Q={OverLoad:'Overlord',Synergy:'Ressonância'};
 // Servidor em UTC+1 fixo; tudo é exibido no fuso do visitante.
-const E=P.clima.flatMap(d=>d.windows.map(w=>{const b=Date.parse(d.date+'T00:00:00+01:00');return{w:w.weather,all:w.startMin==null,s:b+(w.startMin??0)*6e4,e:b+(w.endMin??1440)*6e4}}));
+// O clima repete por data: 2027 usa o calendário de 2026.
+const E=[...P.clima,...P.clima.map(d=>({...d,date:d.date.replace('2026','2027')}))].flatMap(d=>d.windows.map(w=>{const b=Date.parse(d.date+'T00:00:00+01:00');return{w:w.weather,all:w.startMin==null,s:b+(w.startMin??0)*6e4,e:b+(w.endMin??1440)*6e4}}));
 // Anotações manuais (data/clima-anotado.js), em horário de Brasília; o dia anotado substitui o do calendário.
 function anotar(txt){const lp=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(),nm=Object.fromEntries(Object.keys(W).map(k=>[lp(W[k][0]),k])),bad=[],add=[];
 const dia=v=>new Date(v.s+(v.all?12:0)*36e5-3*36e5).toISOString().slice(0,10);
